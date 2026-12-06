@@ -12,7 +12,9 @@ As weather radar data are also classified as HVDs and, accordingly, one of the a
 
 Following the unfortunate cloud provider outage affecting the Open Radar Data (ORD) service on 11 November, we have migrated the platform to a new infrastructure and have begun restoring archive services.
 
-From **December 8th, 2026** onwards, users are requested to use the new primary ORD service endpoints:
+From **December 8th, 2026** onwards, users are requested to use the new primary ORD service endpoints. 
+
+Further details on the new architecture, service improvements, archive restoration, and updated service endpoints can be found in the [newsletter](docs/attachments/ORD_API_newsletter_06122026.pdf).
 
 ### New primary service endpoints
 
