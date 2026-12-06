@@ -8,23 +8,38 @@ The software [Open Radar Data API](https://api.meteogate.eu/eu-eumetnet-weather-
 
 As weather radar data are also classified as HVDs and, accordingly, one of the aims of RODEO is to provide near real-time and archived weather radar observations. The radar data are published both via a message queue using [MQTT](https://mqtt.org/) and through [EDR](https://ogcapi.ogc.org/edr/) - compliant APIs. Metadata will also be made available via [OGC Records](https://ogcapi.ogc.org/records/) APIs. 
 
+## Open Radar Data (ORD) migration to new cloud infrastructure
 
-## ORD Backup
+Following the unfortunate cloud provider outage affecting the Open Radar Data (ORD) service on 11 November, we have migrated the platform to a new infrastructure and have begun restoring archive services.
 
-<mark>We are currently experiencing an issue with our cloud provider. Until the issue is resolved, we have temporarily moved our services to the backup domain: radar-backup.meteogate.eu.</mark>
+From **December 8th, 2026** onwards, users are requested to use the new primary ORD service endpoints:
 
-You can access the services using the following URLs:
+### New primary service endpoints
 
-API:
-https://radar-backup.meteogate.eu/api
+**API:** 
+https://api.meteogate.eu/eu-eumetnet-weather-radar
 
-MQTT:
+**MQTT (24-hour):**
+wss://everyone:everyone@radar-mqtt.meteogate.eu:443/ordmqtt
+
+**S3 (24-hour):**
+https://s3.r1.cloud.eumetsat.int/openradar-24h/
+
+**Data and product archive**
+* The OPERA composite archive has been fully restored on the new infrastructure, and all Cloud Optimized GeoTIFF (COG) products have been updated.
+* Restoration of the single-site radar data archive is still ongoing and requires the re-upload of past data to the new environment. The current goal is to complete the migration and make the full archive for 2021-2026 available by the end of the year.
+
+### Backup service endpoints
+Users may also continue to use the dedicated backup environment and use it for continuous backup
+
+**API (same as for primary):**
+https://api.meteogate.eu/eu-eumetnet-weather-radar
+
+**MQTT (backup):**
 wss://everyone:everyone@radar-backup.meteogate.eu:443/ordmqtt
 
-S3 endpoint url:
+**S3 (24-hour backup)**
 https://object-store.os-api.cci1.ecmwf.int/openradar-24h-backup
-
-We apologize for any inconvenience caused and appreciate your understanding.
 
 
 ---
