@@ -14,7 +14,7 @@ Following the unfortunate cloud provider outage affecting the Open Radar Data (O
 
 From **December 8th, 2026** onwards, users are requested to use the new primary ORD service endpoints. 
 
-Further details on the new architecture, service improvements, archive restoration, and updated service endpoints can be found in the [newsletter](docs/attachments/ORD_API_newsletter_06122026.pdf).
+Further details on the new architecture, service improvements, archive restoration, and updated service endpoints can be found in the [newsletter](https://github.com/EUMETNET/openradardata-documentation/raw/main/docs/attachments/ORD_API_newsletter_06122026.pdf).
 
 ### New primary service endpoints
 
