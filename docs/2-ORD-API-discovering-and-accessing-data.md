@@ -12,23 +12,6 @@ With this transition, please note the changes in the access point addresses and 
 - [Notification service](https://eumetnet.github.io/openradardata-documentation/4-ORD-API-subscribing-MQTTX/): The MQTT connection parameters have changed: username: everyone, port: 8884
 
 ---
-## ORD Backup
-
-<mark>We are currently experiencing an issue with our cloud provider. Until the issue is resolved, we have temporarily moved our services to the backup domain: radar-backup.meteogate.eu.</mark>
-
-You can access the services using the following URLs:
-
-API:
-https://radar-backup.meteogate.eu/api
-
-MQTT:
-wss://everyone:everyone@radar-backup.meteogate.eu:443/ordmqtt
-
-S3 endpoint url:
-https://object-store.os-api.cci1.ecmwf.int/openradar-24h-backup
-
-We apologize for any inconvenience caused and appreciate your understanding.
- 
 
 
 ### [Data available in ORD API](https://github.com/EUMETNET/openradardata-documentation/blob/main/docs/1-ORD-API-overview.md#published-datasets-in-ord-api)
@@ -112,15 +95,15 @@ The **Open Radar Data API** is ideal for retrieving and integrating radar data i
 
             Check the file existing in the S3 bucket:
             ```bash
-            aws s3 ls s3://openradar-24h/2026/06/04/NO/nohur/PVOL/   --endpoint-url https://s3.waw3-1.cloudferro.com/  --no-sign-request
+            aws s3 ls s3://openradar-24h/2026/06/04/NO/nohur/PVOL/   --endpoint-url https://s3.r1.cloud.eumetsat.int  --no-sign-request
             ```
             Check the daily OPERA data in the S3 bucket:
             ```bash
-            aws s3 ls s3://openradar-24h/2026/04/06/OPERA/COMP/   --endpoint-url https://s3.waw3-1.cloudferro.com/  --no-sign-request
+            aws s3 ls s3://openradar-24h/2026/04/06/OPERA/COMP/   --endpoint-url https://s3.r1.cloud.eumetsat.int  --no-sign-request
             ```
             Copy file to new_local_filename.h5:
             ```bash
-            aws s3  cp s3://openradar-24h/2026/06/04/OPERA/COMP/OPERA@20260604T0220@0@DBZH.h5 ./new_local_filename.h5  --endpoint-url https://s3.waw3-1.cloudferro.com/  --no-sign-request
+            aws s3  cp s3://openradar-24h/2026/06/04/OPERA/COMP/OPERA@20260604T0220@0@DBZH.h5 ./new_local_filename.h5  --endpoint-url https://s3.r1.cloud.eumetsat.int  --no-sign-request
             ```
 
      xv. radar_meta(ODIM attributes) section is below the links:
@@ -178,13 +161,13 @@ The **Open Radar Data API** is ideal for retrieving and integrating radar data i
     
      i. ```https://api.meteogate.eu/eu-eumetnet-weather-radar/collections/observations/locations/0-20010-0-OPERA?datetime=2026-07-16T06%3A00Z%2F2026-07-16T06%3A30Z&f=CoverageJSON&standard_name=DBZH&format=ODIM```
      
-     ii. S3 link example: ```https://s3.waw3-1.cloudferro.com/openradar-24h/2026/07/16/OPERA/COMP/OPERA@20260716T0610@0@DBZH.h5```
+     ii. S3 link example: ```https://s3.r1.cloud.eumetsat.int/openradar-24h/2026/07/16/OPERA/COMP/OPERA@20260716T0610@0@DBZH.h5```
      
   - OPERA Accumulated Rain rate products between 06:00 and 06:30 UTC, ODIM format(update the ``datetime`` field)::
 
       i. ```https://api.meteogate.eu/eu-eumetnet-weather-radar/collections/observations/locations/0-20010-0-OPERA?datetime=2026-07-16T06%3A00Z%2F2026-07-16T06%3A30Z&f=CoverageJSON&standard_name=ACRR&format=ODIM```
 
-      ii.  S3 link example: ```https://s3.waw3-1.cloudferro.com/openradar-24h/2026/07/16/OPERA/COMP/OPERA@20260716T0700@0@ACRR.h5```
+      ii.  S3 link example: ```https://s3.r1.cloud.eumetsat.int/openradar-24h/2026/07/16/OPERA/COMP/OPERA@20260716T0700@0@ACRR.h5```
 
       iii. The API uses the start time of the accumulation interval as the query reference time. However, the object key (file name) in the S3 bucket uses the end of the accumulation interval as its reference time. For example, the file OPERA@20260716T0700@0@ACRR.h5 corresponds to the accumulation interval 06:00–07:00 UTC.
 
