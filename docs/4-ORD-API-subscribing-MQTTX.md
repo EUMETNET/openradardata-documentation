@@ -16,27 +16,11 @@ With this transition, please note the changes in the access point addresses and 
 ---
 ## ORD Backup
 
-<mark>We are currently experiencing an issue with our cloud provider. Until the issue is resolved, we have temporarily moved our services to the backup domain: radar-backup.meteogate.eu.</mark>
-
-You can access the services using the following URLs:
-
-API:
-https://radar-backup.meteogate.eu/api
-
-MQTT:
-wss://everyone:everyone@radar-backup.meteogate.eu:443/ordmqtt
-
-S3 endpoint url:
-https://object-store.os-api.cci1.ecmwf.int/openradar-24h-backup
-
-We apologize for any inconvenience caused and appreciate your understanding.
-
-
 ## MQTT Stream Details
 
 - **Protocol**: `wss://`
-- **Host**: `radar.meteogate.eu`
-- **Port**: `8884`
+- **Host**: `radar-mqtt.meteogate.eu`
+- **Port**: `443`
 - **Path**: `/ordmqtt`
 - **SSL/TLS**: `Yes`
 - **Authentication**
@@ -49,20 +33,13 @@ We apologize for any inconvenience caused and appreciate your understanding.
       - Subscribe OPERA accumulated precipitation: `ORD/eu.eumetnet/0-20010-0-OPERA/ACRR`
       - Subscribe OPERA product: `ORD/eu.eumetnet/#`
       - Use the wildcard `#` to subscribe to all topics. 
-
-
-### This access mode is deprecated and will be removed by June 30th, 2026.
-- **Protocol**: `mqtt://`
-- **Host**: `radar.meteogate.eu`
-- **Port**: `1883`
-- **SSL/TLS**: Not required (unencrypted connection)
-- **Authentication**: None (anonymous connection, no username or password)
+- **BackupHost**: `radar-backup.meteogate.eu`
 
 ## WIS 2.0 MQTT Stream Details (Metadata only)
 
 - **Protocol**: `wss://`
-- **Host**: `radar.meteogate.eu`
-- **Port**: `8884`
+- **Host**: `radar-mqtt.meteogate.eu`
+- **Port**: `443`
 - **Path**: `/wis2mqtt`
 - **SSL/TLS**: `Yes`
 - **Authentication**
@@ -91,8 +68,8 @@ We apologize for any inconvenience caused and appreciate your understanding.
 2. Click the **+ New Connection** button in the left sidebar.
 3. Fill in the connection details:
    - **Client ID**: Provide a unique identifier for your client (e.g., `mqttx_client_1`).
-   - **Host**: `radar.meteogate.eu`
-   - **Port**: `8884`
+   - **Host**: `radar-mqtt.meteogate.eu`
+   - **Port**: `443`
    - **Protocol**: `wss` Secure websocket
    - **SSL/TLS**: `On`
    - **Path**: `/ordmqtt`
