@@ -44,19 +44,6 @@ wss://everyone:everyone@radar-backup.meteogate.eu:443/ordmqtt
 https://object-store.os-api.cci1.ecmwf.int/openradar-24h-backup
 
 
----
-## Please note: ORD API onboarding on MeteoGate is finalised on May 20th, and whitelisting is no longer needed.
-
-With the onboarding completed, access for ORD API will be provided through **MeteoGate**. More information can be found in the [newsletter](https://github.com/EUMETNET/openradardata-documentation/raw/main/docs/attachments/ORD_API_newsletter_20052026_vs2.pdf).
-
-With this transition, please note the changes in the access point addresses and notification service port, the following ORD services are now openly available:
-
-- [ORD API via MeteoGate Gateway](https://api.meteogate.eu/eu-eumetnet-weather-radar)
-- [ORD API swagger UI](https://api.meteogate.eu/eu-eumetnet-weather-radar/docs)  
-- [Notification service](https://eumetnet.github.io/openradardata-documentation/4-ORD-API-subscribing-MQTTX/): The MQTT connection parameters have changed: username: everyone, port: 8884
-
----
-
 ## Overview
 
 ![ORD Overview](Images/ORD_Overview.png)
